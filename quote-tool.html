@@ -1,134 +1,299 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex, nofollow"><title>Porch Quote Builder | Simply Enclosures</title><link rel="manifest" href="/quote-tool.webmanifest"><meta name="theme-color" content="#0e6b74"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Porch Quote"><link rel="apple-touch-icon" href="/quote-tool-icon-180.png"><link rel="icon" type="image/png" sizes="192x192" href="/quote-tool-icon-192.png">
-
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex, nofollow"><title>Porch Quote Builder | Simply Enclosures</title><link rel="manifest" href="/quote-tool.webmanifest"><meta name="theme-color" content="#0f2c42"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Porch Quote"><link rel="apple-touch-icon" href="/quote-tool-icon-180.png"><link rel="icon" type="image/png" sizes="192x192" href="/quote-tool-icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
 <style>
-/* Layout: one phone-first column of job-sheet panels; live total pinned at the bottom */
+/* Porch Quote Builder. World: marine-grade aluminum. Harbor-navy shell, anodized ground,
+   signal-flag yellow for the one action that matters on each card. Phone first, one thumb, full sun. */
 :root{
-  --bg:#eef2f2; --panel:#ffffff; --ink:#15262b; --muted:#5b6d72; --rule:#cfd9da;
-  --accent:#0e6b74; --accent-ink:#ffffff; --screen:#2b3a3f; --warn:#b4541a; --ok:#2e7d4f;
-  --display:'Barlow Condensed','Arial Narrow',Arial,sans-serif; --body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --ground:#e9eef1; --surface:#ffffff; --sunk:#f3f6f8; --ink:#0b2233; --ink-2:#465b6b; --line:#cfd9e0;
+  --harbor:#0f2c42; --harbor-2:#173c58; --harbor-ink:#f2f6f8; --harbor-mute:#a9bccb;
+  --signal:#f5b700; --signal-ink:#0b2233; --alert:#b8321a; --alert-bg:#fbe9e5; --ok:#1d7349;
+  --mesh:#7f93a2; --house:#d6dfe5; --dim:#0b2233;
+  --r-lg:18px; --r-md:12px; --tap:56px;
+  --font:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:light;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0f1a1c;--panel:#16252a;--ink:#e6eeef;--muted:#9db0b4;--rule:#2b3f44;--accent:#3fb3bd;--accent-ink:#06282c;--screen:#c9d6d8;--warn:#f0a06b;--ok:#6fcf97;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0f1a1c;--panel:#16252a;--ink:#e6eeef;--muted:#9db0b4;--rule:#2b3f44;--accent:#3fb3bd;--accent-ink:#06282c;--screen:#c9d6d8;--warn:#f0a06b;--ok:#6fcf97;color-scheme:dark}
+:root[data-theme="dark"]{
+  --ground:#07131c; --surface:#0e2130; --sunk:#0a1a26; --ink:#e7eef3; --ink-2:#9fb3c2; --line:#21394b;
+  --harbor:#050f17; --harbor-2:#0f2536; --harbor-ink:#e7eef3; --harbor-mute:#8aa1b2;
+  --alert:#ff8a70; --alert-bg:#3a1710; --ok:#5fd39a; --mesh:#6f8798; --house:#1b3346; --dim:#e7eef3;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ground:#07131c; --surface:#0e2130; --sunk:#0a1a26; --ink:#e7eef3; --ink-2:#9fb3c2; --line:#21394b;
+  --harbor:#050f17; --harbor-2:#0f2536; --harbor-ink:#e7eef3; --harbor-mute:#8aa1b2;
+  --alert:#ff8a70; --alert-bg:#3a1710; --ok:#5fd39a; --mesh:#6f8798; --house:#1b3346; --dim:#e7eef3;
+  color-scheme:dark}}
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.45;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px 140px}
-.wrap{max-width:720px;margin:0 auto;display:grid;gap:14px}
-header h1{font-family:var(--display);font-size:2rem;line-height:1;margin:0;letter-spacing:.01em;text-wrap:balance}
-header p{margin:4px 0 0;color:var(--muted);font-size:.9rem}
-.panel{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:14px;display:grid;gap:10px;min-width:0}
-.panel h2{font-family:var(--display);font-size:1.25rem;margin:0;text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}
-.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
-label{display:grid;gap:4px;font-size:.82rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
-input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:10px;width:100%;text-transform:none;letter-spacing:0}
-input:focus,select:focus,textarea:focus,button:focus{outline:3px solid var(--accent);outline-offset:1px}
-.check{display:flex;align-items:center;gap:8px;text-transform:none;font-size:.95rem;color:var(--ink);font-weight:500;letter-spacing:0}
-.check input{width:22px;height:22px}
-.lines{display:grid;gap:4px;font-variant-numeric:tabular-nums}
-.line{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--rule);padding:4px 0}
-.line.total{border-bottom:0;font-weight:700;font-size:1.1rem}
-.note{font-size:.85rem;color:var(--muted)}
-.warn{color:var(--warn);font-weight:600}
-.ok{color:var(--ok);font-weight:600}
-svg text{font-family:var(--body);fill:var(--ink)}
-.drawing{overflow-x:auto;border:1px solid var(--rule);border-radius:8px;background:var(--bg)}
-button{font:inherit;font-weight:700;border:0;border-radius:8px;padding:12px 14px;background:var(--accent);color:var(--accent-ink);cursor:pointer}
-button.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
-pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:10px;font-size:.88rem;margin:0;max-height:260px;overflow:auto}
-.bar{position:fixed;left:0;right:0;bottom:0;background:var(--panel);border-top:1px solid var(--rule);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));z-index:5}
-.bar .in{max-width:720px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.big{font-family:var(--display);font-size:2rem;line-height:1;font-variant-numeric:tabular-nums}
-.small{font-size:.8rem;color:var(--muted)}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:12px}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.45;font-variant-numeric:tabular-nums;padding-bottom:calc(112px + env(safe-area-inset-bottom,0px));-webkit-tap-highlight-color:transparent}
+::selection{background:var(--signal);color:var(--signal-ink)}
+[hidden]{display:none!important}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--signal);outline-offset:2px}
 
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
-body{margin:0}[hidden]{display:none!important}</style></head><body>
+/* Shell */
+.top{background:var(--harbor);color:var(--harbor-ink);padding:calc(14px + env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) 26px max(18px,env(safe-area-inset-left,0px))}
+.top .in{max-width:680px;margin:0 auto;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px}
+.mark{width:44px;height:44px;border-radius:11px;display:block}
+.brand b{display:block;font-size:1.32rem;font-weight:800;font-stretch:118%;letter-spacing:-.01em;line-height:1.05}
+.brand span{display:block;font-size:.86rem;color:var(--harbor-mute);margin-top:2px}
+.iconbtn{width:48px;height:48px;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:var(--harbor-2);color:var(--harbor-ink);display:grid;place-items:center;cursor:pointer}
+.iconbtn svg{width:22px;height:22px}
+.scope{max-width:680px;margin:14px auto 0;font-size:.9rem;color:var(--harbor-mute);line-height:1.4}
+.scope b{color:var(--harbor-ink);font-weight:600}
 
-<div class="wrap">
-<header>
-  <h1>Porch Quote Builder</h1>
-  <p>Simply Enclosures · on-site screened porch quote, drawing, rendering prompt and proposal text. Example job filled in; replace with your measurements.</p><p><b>Screened-in porches with aluminum extrusion only.</b> Three- or four-season rooms: photos, measurements and notes; Tom prices them.</p>
+main{max-width:680px;margin:-12px auto 0;padding:0 max(12px,env(safe-area-inset-left,0px));display:grid;gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:18px 16px 18px;display:grid;gap:14px;min-width:0;box-shadow:0 1px 2px rgba(11,34,51,.06),0 6px 18px -10px rgba(11,34,51,.18)}
+.card > header{display:flex;align-items:baseline;gap:10px}
+.step{font-weight:800;font-stretch:118%;font-size:.95rem;color:var(--ink-2);min-width:1.1em}
+h2{margin:0;font-size:1.35rem;font-weight:780;font-stretch:112%;letter-spacing:-.012em;line-height:1.15}
+.hint{margin:0;font-size:.92rem;color:var(--ink-2);line-height:1.45}
+.hint b{color:var(--ink)}
+
+/* Fields */
+.field{display:grid;gap:6px;min-width:0}
+.lab{font-size:.92rem;font-weight:600;color:var(--ink-2)}
+input[type=text],input:not([type]),input[type=number],input[type=password]{font:inherit;font-size:1.06rem;color:var(--ink);background:var(--sunk);border:1.5px solid var(--line);border-radius:var(--r-md);min-height:var(--tap);padding:0 14px;width:100%}
+input::placeholder{color:var(--ink-2);opacity:.8}
+input:focus{border-color:var(--harbor-2);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--signal) 70%,transparent)}
+.grid2{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:560px){.grid2{grid-template-columns:1fr 1fr}}
+
+/* Stepper: big minus / value / plus. Mirrored walls sit left, front, right like the porch itself */
+.walls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stepper{display:grid;gap:6px;min-width:0}
+.stepper .lab{text-align:center}
+.wide .lab{text-align:left}
+.sbox{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;background:var(--sunk);border:1.5px solid var(--line);border-radius:var(--r-md);min-height:var(--tap);overflow:hidden}
+.sbox input{border:0!important;background:transparent!important;box-shadow:none!important;text-align:center;font-size:1.3rem;font-weight:750;padding:0 2px;min-height:52px;-moz-appearance:textfield;appearance:textfield}
+.sbox:focus-within{border-color:var(--harbor-2);box-shadow:0 0 0 3px color-mix(in srgb,var(--signal) 70%,transparent)}
+.sbox input::-webkit-outer-spin-button,.sbox input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.sbtn{height:100%;min-height:52px;border:0;background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer;font:inherit}
+.sbtn svg{width:20px;height:20px}
+.sbtn:active{background:var(--line)}
+.unit{font-size:.8rem;color:var(--ink-2);text-align:center}
+.wide .sbox{grid-template-columns:var(--tap) minmax(0,1fr) var(--tap)}
+.walls .sbox{grid-template-columns:1fr 1fr;grid-template-areas:"v v" "m p"}
+.walls .sbox input{grid-area:v;font-size:1.6rem;min-height:56px}
+.walls .sbtn[data-d="-1"]{grid-area:m;border-top:1.5px solid var(--line);border-right:1.5px solid var(--line);min-height:48px}
+.walls .sbtn[data-d="1"]{grid-area:p;border-top:1.5px solid var(--line);min-height:48px}
+
+/* Segmented control */
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--sunk);border:1.5px solid var(--line);border-radius:var(--r-md);padding:4px;gap:4px}
+.seg button{min-height:48px;border:0;border-radius:9px;background:transparent;color:var(--ink);font:inherit;font-weight:650;font-size:1rem;cursor:pointer;padding:6px 8px;line-height:1.2}
+.seg button small{display:block;font-weight:500;font-size:.78rem;color:var(--ink-2)}
+.seg button[aria-checked="true"]{background:var(--harbor);color:var(--harbor-ink);box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.seg button[aria-checked="true"] small{color:var(--harbor-mute)}
+:root[data-theme="dark"] .seg button[aria-checked="true"]{background:var(--signal);color:var(--signal-ink)}
+:root[data-theme="dark"] .seg button[aria-checked="true"] small{color:var(--signal-ink)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .seg button[aria-checked="true"]{background:var(--signal);color:var(--signal-ink)}:root:not([data-theme="light"]) .seg button[aria-checked="true"] small{color:var(--signal-ink)}}
+
+/* Frame color swatches */
+.swatches{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.swatch{display:flex;align-items:center;gap:12px;min-height:var(--tap);border:1.5px solid var(--line);border-radius:var(--r-md);background:var(--sunk);color:var(--ink);font:inherit;font-weight:650;padding:0 14px;cursor:pointer}
+.swatch i{width:26px;height:26px;border-radius:7px;border:1.5px solid rgba(11,34,51,.35);flex:none}
+.swatch[aria-checked="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.swatch .ck{margin-left:auto;width:20px;height:20px;opacity:0}
+.swatch[aria-checked="true"] .ck{opacity:1}
+
+/* The live plan drawing */
+.plan{border-radius:var(--r-md);background:var(--sunk);border:1px solid var(--line);overflow:hidden}
+.plan svg{display:block;width:100%;height:auto}
+.plan text{font-family:var(--font);fill:var(--ink)}
+.p-house{fill:var(--house)}
+.p-hatch{stroke:var(--mesh);stroke-width:1;opacity:.45}
+.p-mesh-line{stroke:var(--mesh);stroke-width:.9}
+.p-wall{fill:url(#mesh);stroke:var(--ink);stroke-width:1.2}
+.p-post{stroke:var(--ink);stroke-width:1.6}
+.p-door{stroke:var(--signal);stroke-width:3;fill:none;stroke-linecap:round}
+.p-swing{stroke:var(--signal);stroke-width:1.6;fill:none;stroke-dasharray:4 4}
+.p-gap{fill:var(--sunk)}
+.p-dimtxt{font-weight:800;font-size:24px}
+.p-small{font-size:17px;font-weight:600;fill:var(--ink-2)!important}
+.p-house-t{font-size:18px;font-weight:800;letter-spacing:3px}
+.p-floor{fill:var(--surface);opacity:.55}
+.lf{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:2px 2px 0}
+.lf b{font-size:1.5rem;font-weight:800;font-stretch:108%}
+
+/* Option switches */
+.opt{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;min-height:64px;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+.opt:first-of-type{border-top:0}
+.opt .t{font-weight:650;line-height:1.25}
+.opt .t small{display:block;font-weight:500;color:var(--ink-2);font-size:.88rem;margin-top:2px}
+.opt input[type=checkbox]{appearance:none;-webkit-appearance:none;width:58px;height:34px;border-radius:999px;background:var(--line);position:relative;cursor:pointer;margin:0;transition:background .2s}
+.opt input[type=checkbox]::after{content:"";position:absolute;top:3px;left:3px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .22s cubic-bezier(.2,.8,.2,1)}
+.opt input[type=checkbox]:checked{background:var(--ok)}
+.opt input[type=checkbox]:checked::after{transform:translateX(24px)}
+
+/* Price sheet */
+.sheet{display:grid;font-size:.98rem;border-top:1px solid var(--line)}
+.line{display:grid;grid-template-columns:1fr auto;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.line span:last-child{font-weight:650;white-space:nowrap}
+.line.disc span:last-child{color:var(--ok)}
+.line.total{border-bottom:0;padding-top:14px;align-items:center}
+.line.total span:first-child{font-weight:700;font-size:1.05rem}
+.line.total span:last-child{font-size:1.9rem;font-weight:800;font-stretch:104%;letter-spacing:-.01em}
+.line.pay{border-bottom:0;padding-top:0;color:var(--ink-2);font-size:.92rem}
+.line.pay span:last-child{font-weight:600;white-space:normal;text-align:right}
+.note-ok{font-size:.92rem;color:var(--ink-2);margin:0}
+.note-ok b{color:var(--ink)}
+.warn{display:block;background:var(--alert-bg);color:var(--alert);border-radius:10px;padding:10px 12px;font-weight:650}
+
+/* Buttons */
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;border-radius:14px;border:0;font:inherit;font-size:1.08rem;font-weight:750;cursor:pointer;text-decoration:none;padding:0 18px}
+.btn svg{width:22px;height:22px;flex:none}
+.btn.primary{background:var(--signal);color:var(--signal-ink);box-shadow:0 1px 0 rgba(0,0,0,.08),0 6px 14px -8px rgba(160,110,0,.7)}
+.btn.primary:active{transform:translateY(1px)}
+.btn.quiet{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn[disabled]{opacity:.65;cursor:progress}
+.btn.done{background:var(--ok);color:#fff}
+
+/* Photo */
+.drop{display:grid;place-items:center;gap:6px;text-align:center;min-height:150px;border:2px dashed var(--mesh);border-radius:var(--r-lg);background:var(--sunk);cursor:pointer;padding:18px;color:var(--ink)}
+.drop svg{width:34px;height:34px;color:var(--ink-2)}
+.drop b{font-size:1.08rem}
+.drop span{font-size:.88rem;color:var(--ink-2)}
+#photo:focus-visible + .drop{outline:3px solid var(--signal);outline-offset:2px}
+.shot{width:100%;border-radius:var(--r-md);border:1px solid var(--line);display:block}
+.status{margin:0;font-size:.95rem;color:var(--ink-2);min-height:1.4em}
+.status.bad{color:var(--alert);font-weight:600}
+.status.good{color:var(--ok);font-weight:600}
+.tries{font-size:.86rem;color:var(--ink-2);text-align:center;margin:-4px 0 0}
+details{border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;font-weight:650;color:var(--ink-2);min-height:44px;display:flex;align-items:center}
+pre{white-space:pre-wrap;font-family:var(--font);background:var(--sunk);border:1px solid var(--line);border-radius:var(--r-md);padding:14px;font-size:.9rem;line-height:1.5;margin:0 0 12px;max-height:300px;overflow:auto;color:var(--ink)}
+#prop{margin:0}
+
+/* Transom: the total rides along the bottom of every screen */
+.transom{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--harbor);color:var(--harbor-ink);padding:12px max(18px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px));box-shadow:0 -10px 24px -14px rgba(0,0,0,.5);cursor:pointer}
+.transom .in{max-width:680px;margin:0 auto;display:grid;grid-template-columns:1fr auto;align-items:end;gap:12px}
+.transom small{display:block;font-size:.82rem;color:var(--harbor-mute);font-weight:600}
+.transom .amt{font-size:2.05rem;font-weight:800;font-stretch:104%;line-height:1.05;letter-spacing:-.015em;border-radius:6px;transition:background-color .6s ease-out,color .6s ease-out}
+.transom .dep{text-align:right}
+.transom .dep .amt{font-size:1.3rem;font-weight:750;color:var(--signal)}
+.transom .amt.tick{background-color:color-mix(in srgb,var(--signal) 28%,transparent);transition:none}
+@media (max-width:360px){.transom .amt{font-size:1.7rem}.walls{gap:6px}.sbox{grid-template-columns:38px minmax(0,1fr) 38px}}
+.foot{max-width:680px;margin:6px auto 0;padding:0 18px;font-size:.8rem;color:var(--ink-2);text-align:center}
+@media (prefers-reduced-motion:reduce){*,*::after{transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-auto" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></g></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 8h3.5l1.6-2.5h5.8L16.5 8H20a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.6"/></g></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9z M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z" fill="currentColor"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></g></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="in">
+    <img class="mark" src="/quote-tool-icon-192.png" alt="" width="44" height="44">
+    <div class="brand"><b>Porch Quote</b><span>Simply Enclosures · Myrtle Beach</span></div>
+    <button class="iconbtn" id="themeBtn" type="button" aria-label="Screen: automatic"><svg><use href="#i-auto"/></svg></button>
+  </div>
+  <p class="scope"><b>Aluminum screened porches only.</b> Three- or four-season rooms: take photos, measurements and notes, and Tom prices them. An example job is filled in; replace it with your measurements.</p>
 </header>
 
-<section class="panel" aria-labelledby="h-cust">
-  <h2 id="h-cust">Customer</h2>
-  <div class="row">
-    <label for="cName">Name<input id="cName" value="Example Customer"></label>
-    <label for="cAddr">Address<input id="cAddr" value="123 Example Dr, Myrtle Beach SC"></label>
+<main>
+
+<section class="card" aria-labelledby="h-cust">
+  <header><span class="step">1</span><h2 id="h-cust">Customer</h2></header>
+  <div class="grid2">
+    <label class="field" for="cName"><span class="lab">Name</span><input id="cName" value="Example Customer" autocomplete="off"></label>
+    <label class="field" for="cAddr"><span class="lab">Address</span><input id="cAddr" value="123 Example Dr, Myrtle Beach SC" autocomplete="off"></label>
   </div>
 </section>
 
-<section class="panel" aria-labelledby="h-meas">
-  <h2 id="h-meas">Measure (feet, screened openings)</h2>
-  <div class="row">
-    <label for="left">Left side<input id="left" type="number" inputmode="decimal" min="0" step="0.5" value="6"></label>
-    <label for="front">Front<input id="front" type="number" inputmode="decimal" min="0" step="0.5" value="13"></label>
-    <label for="right">Right side<input id="right" type="number" inputmode="decimal" min="0" step="0.5" value="6"></label>
+<section class="card" aria-labelledby="h-meas">
+  <header><span class="step">2</span><h2 id="h-meas">Measure the openings</h2></header>
+  <div class="plan"><svg id="svg" viewBox="0 0 520 400" role="img" aria-label="Plan view of the screened porch"></svg></div>
+  <div class="walls">
+    <div class="stepper"><label class="lab" for="left">Left side</label><div class="sbox"><button class="sbtn" type="button" data-for="left" data-d="-1" aria-label="Left side shorter"><svg><use href="#i-minus"/></svg></button><input id="left" type="number" inputmode="decimal" min="0" step="0.5" value="6"><button class="sbtn" type="button" data-for="left" data-d="1" aria-label="Left side longer"><svg><use href="#i-plus"/></svg></button></div><span class="unit">feet</span></div>
+    <div class="stepper"><label class="lab" for="front">Front</label><div class="sbox"><button class="sbtn" type="button" data-for="front" data-d="-1" aria-label="Front shorter"><svg><use href="#i-minus"/></svg></button><input id="front" type="number" inputmode="decimal" min="0" step="0.5" value="13"><button class="sbtn" type="button" data-for="front" data-d="1" aria-label="Front longer"><svg><use href="#i-plus"/></svg></button></div><span class="unit">feet</span></div>
+    <div class="stepper"><label class="lab" for="right">Right side</label><div class="sbox"><button class="sbtn" type="button" data-for="right" data-d="-1" aria-label="Right side shorter"><svg><use href="#i-minus"/></svg></button><input id="right" type="number" inputmode="decimal" min="0" step="0.5" value="6"><button class="sbtn" type="button" data-for="right" data-d="1" aria-label="Right side longer"><svg><use href="#i-plus"/></svg></button></div><span class="unit">feet</span></div>
   </div>
-  <div class="row">
-    <label for="doors">Screen doors<input id="doors" type="number" inputmode="numeric" min="0" step="1" value="1"></label>
-    <label for="doorWall">Door on<select id="doorWall"><option value="front">Front</option><option value="left">Left side</option><option value="right">Right side</option></select></label>
-    <label for="height">Height floor to beam (ft)<input id="height" type="number" inputmode="decimal" min="0" step="0.5" value="8"></label>
+  <div class="lf"><span class="hint">Total screened length</span><b id="lfOut">25 LF</b></div>
+  <p class="hint">Plan view, not to scale. Posts at 6 ft max on center. Conceptual, not engineered.</p>
+
+  <div class="grid2">
+    <div class="stepper wide"><label class="lab" for="doors">Screen doors</label><div class="sbox"><button class="sbtn" type="button" data-for="doors" data-d="-1" aria-label="One less door"><svg><use href="#i-minus"/></svg></button><input id="doors" type="number" inputmode="numeric" min="0" step="1" value="1"><button class="sbtn" type="button" data-for="doors" data-d="1" aria-label="One more door"><svg><use href="#i-plus"/></svg></button></div></div>
+    <div class="stepper wide"><label class="lab" for="height">Height, floor to beam (ft)</label><div class="sbox"><button class="sbtn" type="button" data-for="height" data-d="-1" aria-label="Lower"><svg><use href="#i-minus"/></svg></button><input id="height" type="number" inputmode="decimal" min="0" step="0.5" value="8"><button class="sbtn" type="button" data-for="height" data-d="1" aria-label="Higher"><svg><use href="#i-plus"/></svg></button></div></div>
   </div>
-  <div class="row">
-    <label for="color">Frame color<select id="color"><option>White</option><option>Bronze</option></select></label>
-    <label for="screen">Screen<select id="screen"><option value="std">Standard 18x14 charcoal</option><option value="spec">Specialty (no-see-um, pet, solar)</option></select></label>
+  <div class="field" id="doorWallField"><span class="lab" id="l-doorWall">Door goes on</span>
+    <div class="seg" role="radiogroup" aria-labelledby="l-doorWall" data-select="doorWall"><button type="button" role="radio" data-v="left">Left side</button><button type="button" role="radio" data-v="front">Front</button><button type="button" role="radio" data-v="right">Right side</button></div>
+    <select id="doorWall" hidden><option value="front">Front</option><option value="left">Left side</option><option value="right">Right side</option></select>
   </div>
-  <p class="note">Total screened length: <b id="lfOut">25 LF</b></p>
+  <div class="field"><span class="lab" id="l-color">Frame color</span>
+    <div class="swatches" role="radiogroup" aria-labelledby="l-color" data-select="color"><button class="swatch" type="button" role="radio" data-v="White"><i style="background:#f6f6f2"></i>White<svg class="ck"><use href="#i-check"/></svg></button><button class="swatch" type="button" role="radio" data-v="Bronze"><i style="background:#5e4630"></i>Bronze<svg class="ck"><use href="#i-check"/></svg></button></div>
+    <select id="color" hidden><option>White</option><option>Bronze</option></select>
+  </div>
+  <div class="field"><span class="lab" id="l-screen">Screen</span>
+    <div class="seg" role="radiogroup" aria-labelledby="l-screen" data-select="screen"><button type="button" role="radio" data-v="std">Standard<small>18x14 charcoal</small></button><button type="button" role="radio" data-v="spec">Specialty<small>no-see-um, pet, solar</small></button></div>
+    <select id="screen" hidden><option value="std">Standard 18x14 charcoal</option><option value="spec">Specialty (no-see-um, pet, solar)</option></select>
+  </div>
 </section>
 
-<section class="panel" aria-labelledby="h-opt">
-  <h2 id="h-opt">Options</h2>
-  <label class="check" for="kick"><input id="kick" type="checkbox"> Kick panels on all walls ($43/LF)</label>
-  <label class="check" for="gutter"><input id="gutter" type="checkbox"> Gutter relocation at the fascia ($470)</label>
-  <label class="check" for="roof"><input id="roof" type="checkbox"> New Elite panel roof (starts at $10,000)</label>
-  <label for="roofPrice" id="roofPriceWrap" hidden>Roof price<input id="roofPrice" type="number" inputmode="numeric" min="10000" step="100" value="10000"></label>
-</section>
-
-<section class="panel" aria-labelledby="h-price">
-  <h2 id="h-price">Price</h2>
-  <div class="row">
-    <label for="disc">Discount % (you can give up to 5%)<input id="disc" type="number" inputmode="decimal" min="0" max="5" step="0.5" value="0"></label>
-    <label for="dep">Deposit<select id="dep"><option value="half">50% deposit, 50% at completion</option><option value="thirds">Thirds: deposit, mid-job, completion</option></select></label>
+<section class="card" aria-labelledby="h-opt">
+  <header><span class="step">3</span><h2 id="h-opt">Options</h2></header>
+  <div>
+    <label class="opt" for="kick"><span class="t">Kick panels on all walls<small>$43.00 per linear foot</small></span><input id="kick" type="checkbox" role="switch"></label>
+    <label class="opt" for="gutter"><span class="t">Gutter relocation at the fascia<small>$470.00</small></span><input id="gutter" type="checkbox" role="switch"></label>
+    <label class="opt" for="roof"><span class="t">New Elite panel roof<small>Starts at $10,000.00</small></span><input id="roof" type="checkbox" role="switch"></label>
   </div>
-  <p class="note" id="discNote"></p>
-  <div class="lines" id="lines"></div>
+  <div class="stepper wide" id="roofPriceWrap" hidden><label class="lab" for="roofPrice">Roof price ($10,000.00 minimum)</label><div class="sbox"><button class="sbtn" type="button" data-for="roofPrice" data-d="-1" aria-label="Roof price down $100"><svg><use href="#i-minus"/></svg></button><input id="roofPrice" type="number" inputmode="decimal" min="10000" step="100" value="10000"><button class="sbtn" type="button" data-for="roofPrice" data-d="1" aria-label="Roof price up $100"><svg><use href="#i-plus"/></svg></button></div></div>
 </section>
 
-<section class="panel" aria-labelledby="h-draw">
-  <h2 id="h-draw">Drawing</h2>
-  <div class="drawing"><svg id="svg" viewBox="0 0 520 330" width="100%" role="img" aria-label="Plan view of the screened porch"></svg></div>
-  <p class="note">Plan view, not to scale. Posts placed at 6 ft max on center. Conceptual, not engineered.</p>
-</section>
-
-<section class="panel" aria-labelledby="h-rend">
-  <h2 id="h-rend">Rendering</h2>
-  <p class="note">Take one photo of the porch from a front corner, at an angle, showing the whole porch. Then tap Make rendering. Takes about 30-60 seconds.</p>
-  <div class="row">
-    <label for="photo">Porch photo<input id="photo" type="file" accept="image/*"></label>
-    <label for="pass">Passcode<input id="pass" type="password" autocomplete="off" placeholder="from Tom"></label>
+<section class="card" aria-labelledby="h-price" id="price">
+  <header><span class="step">4</span><h2 id="h-price">Price</h2></header>
+  <div class="grid2">
+    <div class="stepper wide"><label class="lab" for="disc">Discount %, up to 5 on your own</label><div class="sbox"><button class="sbtn" type="button" data-for="disc" data-d="-1" aria-label="Less discount"><svg><use href="#i-minus"/></svg></button><input id="disc" type="number" inputmode="decimal" min="0" max="5" step="0.5" value="0"><button class="sbtn" type="button" data-for="disc" data-d="1" aria-label="More discount"><svg><use href="#i-plus"/></svg></button></div></div>
+    <div class="field"><span class="lab" id="l-dep">Payments</span>
+      <div class="seg" role="radiogroup" aria-labelledby="l-dep" data-select="dep"><button type="button" role="radio" data-v="half">50 / 50<small>deposit, completion</small></button><button type="button" role="radio" data-v="thirds">Thirds<small>deposit, mid, end</small></button></div>
+      <select id="dep" hidden><option value="half">50% deposit, 50% at completion</option><option value="thirds">Thirds: deposit, mid-job, completion</option></select>
+    </div>
   </div>
-  <img id="photoPrev" alt="Porch photo" hidden style="width:100%;border-radius:8px;border:1px solid var(--rule)">
-  <button id="renderBtn" type="button">Make rendering</button>
-  <p class="note" id="renderMsg" role="status"></p>
-  <img id="renderImg" alt="Rendering of the finished screened porch" hidden style="width:100%;border-radius:8px;border:1px solid var(--rule)">
-  <a id="saveImg" hidden class="note" download="porch-rendering.png" href="#" style="font-weight:700">Save picture to phone</a>
-  <details><summary class="note">Backup: use the ChatGPT app instead</summary>
-  <p class="note">In ChatGPT attach the porch photo, then copy and paste this prompt.</p>
-  <pre id="prompt"></pre>
-  <button id="copyPrompt" type="button">Copy rendering prompt</button></details>
+  <p class="note-ok" id="discNote"></p>
+  <div class="sheet" id="lines"></div>
 </section>
 
-<section class="panel" aria-labelledby="h-prop">
-  <h2 id="h-prop">Proposal text (DripJobs)</h2>
-  <p class="note">Copy this and send it to Tom with the total and the rendering. Tom's office builds the DripJobs proposal with the COI and warranty and sends it.</p>
+<section class="card" aria-labelledby="h-rend">
+  <header><span class="step">5</span><h2 id="h-rend">Rendering</h2></header>
+  <p class="hint">Stand at a front corner and take one photo at an angle that shows the whole porch. Then tap Make rendering. It takes about 30 to 60 seconds.</p>
+  <input id="photo" class="vh" type="file" accept="image/*">
+  <label class="drop" for="photo" id="dropZone"><svg><use href="#i-camera"/></svg><b>Take or choose porch photo</b><span>Front corner, at an angle, whole porch in frame</span></label>
+  <img id="photoPrev" class="shot" alt="Porch photo" hidden>
+  <label class="field" for="pass"><span class="lab">Passcode</span><input id="pass" type="password" autocomplete="off" placeholder="From Tom"></label>
+  <button class="btn primary" id="renderBtn" type="button"><svg><use href="#i-spark"/></svg><span>Make rendering</span></button>
+  <p class="tries" id="triesOut">3 renderings left for this job</p>
+  <p class="status" id="renderMsg" role="status"></p>
+  <img id="renderImg" class="shot" alt="Rendering of the finished screened porch" hidden>
+  <a id="saveImg" class="btn quiet" hidden download="porch-rendering.png" href="#"><svg><use href="#i-save"/></svg>Save picture to phone</a>
+  <details><summary>Backup: use the ChatGPT app instead</summary>
+    <p class="hint" style="margin:4px 0 10px">In ChatGPT, attach the porch photo, then copy and paste this prompt.</p>
+    <pre id="prompt"></pre>
+    <button class="btn quiet" id="copyPrompt" type="button"><svg><use href="#i-copy"/></svg><span>Copy rendering prompt</span></button>
+  </details>
+</section>
+
+<section class="card" aria-labelledby="h-prop">
+  <header><span class="step">6</span><h2 id="h-prop">Send to Tom's office</h2></header>
+  <p class="hint">Copy this and send it to Tom with the total and the rendering. <b>Tom's office builds the DripJobs proposal</b> with the COI and warranty and sends it.</p>
   <pre id="prop"></pre>
-  <button id="copyProp" type="button">Copy proposal text</button>
+  <button class="btn primary" id="copyProp" type="button"><svg><use href="#i-copy"/></svg><span>Copy proposal text</span></button>
 </section>
 
-</div>
+<p class="foot">Simply Crafted Construction LLC dba Simply Enclosures · SC Lic. RBS 63242 · 1-year workmanship warranty</p>
+</main>
 
-<div class="bar" role="status" aria-live="polite"><div class="in">
-  <div><div class="small">Total</div><div class="big" id="barTotal">$0</div></div>
-  <div style="text-align:right"><div class="small">Deposit today</div><div class="big" id="barDep">$0</div></div>
+<div class="transom" role="status" aria-live="polite" id="transom"><div class="in">
+  <div><small>Total</small><div class="amt" id="barTotal">$0.00</div></div>
+  <div class="dep"><small>Deposit today</small><div class="amt" id="barDep">$0.00</div></div>
 </div></div>
 
 <script>
@@ -136,8 +301,10 @@ const $=id=>document.getElementById(id);
 const P={lf:125, specUp:0.10, door:530, kick:43, gutter:470, maxDisc:5};
 const c2=n=>Math.round(n*100)/100;
 const money=n=>'$'+c2(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const ft=n=>{const w=Math.floor(n),f=c2(n-w);return f===0?String(w):f===0.5?(w?w+'½':'½'):String(n)};
 function num(id){const v=parseFloat($(id).value);return isFinite(v)&&v>0?v:0}
 function posts(len){return len>0?Math.ceil(len/6)+1:0}
+let lastTotal=null;
 function calc(){
   const L=num('left'),F=num('front'),R=num('right'),D=Math.round(num('doors'));
   const lf=L+F+R, spec=$('screen').value==='spec';
@@ -153,45 +320,88 @@ function calc(){
   let d=parseFloat($('disc').value)||0; let over=d>P.maxDisc; if(d<0)d=0; const dUse=Math.min(d,P.maxDisc);
   const total=c2(list*(1-dUse/100));
   const floor=c2(list*(1-P.maxDisc/100));
-  $('discNote').innerHTML=over?`<span class="warn">Over 5% needs Tom's OK by text. Capped at 5% here.</span>`:`Lowest you can go on your own: <b>${money(floor)}</b>.`;
+  $('discNote').innerHTML=over?`<span class="warn">Over 5% needs Tom's OK by text. Capped at 5% here.</span>`:`Lowest you can go on your own: <b>${money(floor)}</b>`;
   const thirds=$('dep').value==='thirds';
   const dep=thirds?c2(total/3):c2(total/2);
   let h=items.map(i=>`<div class="line"><span>${i[0]}</span><span>${money(i[1])}</span></div>`).join('');
-  if(dUse) h+=`<div class="line"><span>Discount ${dUse}%</span><span>-${money(list-total)}</span></div>`;
+  if(dUse) h+=`<div class="line disc"><span>Discount ${dUse}%</span><span>-${money(list-total)}</span></div>`;
   h+=`<div class="line total"><span>Total</span><span>${money(total)}</span></div>`;
-  h+=thirds?`<div class="line"><span>Deposit / mid-job / completion</span><span>${money(dep)} / ${money(dep)} / ${money(c2(total-2*dep))}</span></div>`:`<div class="line"><span>Deposit 50% / at completion</span><span>${money(dep)} / ${money(c2(total-dep))}</span></div>`;
+  h+=thirds?`<div class="line pay"><span>Deposit / mid-job / completion</span><span>${money(dep)} / ${money(dep)} / ${money(c2(total-2*dep))}</span></div>`:`<div class="line pay"><span>Deposit 50% / at completion</span><span>${money(dep)} / ${money(c2(total-dep))}</span></div>`;
   $('lines').innerHTML=h; $('barTotal').textContent=money(total); $('barDep').textContent=money(dep);
-  $('lfOut').textContent=lf+' LF';
+  if(lastTotal!==null&&lastTotal!==total){const a=$('barTotal');a.classList.add('tick');requestAnimationFrame(()=>requestAnimationFrame(()=>a.classList.remove('tick')))}
+  lastTotal=total;
+  $('lfOut').textContent=ft(lf)+' LF';
+  $('doorWallField').hidden=!D;
   draw(L,F,R,D);
   const color=$('color').value, scr=spec?'specialty':'standard 18x14 charcoal fiberglass';
   $('prompt').textContent=`Edit this photo of the porch. Keep the house, roof, floor, yard, camera angle and lighting exactly the same. Add a screened porch enclosure in the existing porch openings: ${color.toLowerCase()} powder-coated aluminum 2x2 framing with a chair rail about 36 inches high, vertical posts about every 6 feet, ${scr} screen in every opening${D?`, and ${D} matching ${color.toLowerCase()} aluminum screen door${D>1?'s':''} on the ${$('doorWall').value==='front'?'front':$('doorWall').value+' side'}`:''}${$('kick').checked?', with solid kick panels below the chair rail':''}${roof?', and a new insulated aluminum panel roof over the porch':''}. Clean, straight, professional install. Photorealistic. No other changes.`;
   $('prop').textContent=`Screened Porch Enclosure${roof?' with Elite Panel Roof':''}\nCustomer: ${$('cName').value} · ${$('cAddr').value}\n\nScope of work:\n- Screen in ${lf} linear feet of porch openings (left ${L} ft, front ${F} ft, right ${R} ft), about ${num('height')} ft floor to beam.\n- ${color} powder-coated aluminum framing: receiving channel base, 1x2 uprights, 1x2 top plate at the beam, 2x2 chair rail; posts about every 6 ft.\n- ${spec?'Specialty':'Standard 18x14 charcoal fiberglass'} screen, rolled in with spline and trimmed tight.\n${D?`- ${D} ${color.toLowerCase()} aluminum screen door${D>1?'s':''} with closer, on the ${$('doorWall').value} wall.\n`:''}${$('kick').checked?'- Solid aluminum kick panels below the chair rail on all walls.\n':''}${$('gutter').checked?'- Relocate the gutter at the fascia as needed for the enclosure.\n':''}${roof?'- New Elite insulated aluminum panel roof over the porch.\n':''}- Sealant at the base and attachment points, site cleanup, customer walk-through and sign-off.\n\nTotal: ${money(total)}${dUse?` (includes ${dUse}% discount)`:''}\nPayments: ${thirds?`${money(dep)} deposit, ${money(dep)} mid-job, ${money(c2(total-2*dep))} at completion`:`${money(dep)} deposit (50%), ${money(c2(total-dep))} at completion`}\n1-year workmanship warranty. Simply Crafted Construction LLC dba Simply Enclosures, SC Lic. RBS 63242.`;
 }
+/* Plan view: house wall on top, screen walls as mesh, posts drawn as square aluminum profiles in the chosen frame color */
 function draw(L,F,R,D){
-  const W=520,H=330,pad=60,maxW=W-2*pad,maxD=H-130;
+  const W=520,H=400,maxW=W-2*60,maxD=200;
   const s=Math.min(maxW/Math.max(F,1),maxD/Math.max(L,R,1),24);
-  const fw=F*s, x0=(W-fw)/2, y0=60, ld=L*s, rd=R*s, depth=Math.max(ld,rd);
-  let g=`<rect x="20" y="20" width="${W-40}" height="40" fill="var(--rule)"/><text x="${W/2}" y="45" text-anchor="middle" font-size="13">HOUSE</text>`;
-  const seg=(x1,y1,x2,y2,len)=>{let t=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--screen)" stroke-width="5"/>`;const n=posts(len);for(let i=0;i<n;i++){const f=n>1?i/(n-1):0;t+=`<rect x="${x1+(x2-x1)*f-4}" y="${y1+(y2-y1)*f-4}" width="8" height="8" fill="var(--accent)"/>`;}return t};
-  const fy=y0+depth;
-  if(L) g+=seg(x0,y0,x0,y0+ld,L)+`<text x="${x0-10}" y="${y0+ld/2}" text-anchor="end" font-size="13">${L} ft</text>`;
-  if(R) g+=seg(x0+fw,y0,x0+fw,y0+rd,R)+`<text x="${x0+fw+10}" y="${y0+rd/2}" font-size="13">${R} ft</text>`;
-  if(F) g+=seg(x0,fy,x0+fw,fy,F)+`<text x="${x0+fw/2}" y="${fy+26}" text-anchor="middle" font-size="13">${F} ft</text>`;
-  if(D){const w=$('doorWall').value, dl=3*s; let dx,dy,vert=false;
-    if(w==='front'){dx=x0+fw/2-dl/2;dy=fy}else if(w==='left'){dx=x0;dy=y0+ld/2-dl/2;vert=true}else{dx=x0+fw;dy=y0+rd/2-dl/2;vert=true}
-    g+=vert?`<line x1="${dx}" y1="${dy}" x2="${dx}" y2="${dy+dl}" stroke="var(--warn)" stroke-width="7"/>`:`<line x1="${dx}" y1="${dy}" x2="${dx+dl}" y2="${dy}" stroke="var(--warn)" stroke-width="7"/>`;
-    g+=`<text x="${W-30}" y="${H-12}" text-anchor="end" font-size="12" fill="var(--warn)">Door: ${D} x 36" on ${w}</text>`;}
-  g+=`<text x="30" y="${H-12}" font-size="12">Total ${L+F+R} LF · posts 6 ft max O.C.</text>`;
+  const fw=F*s, x0=(W-fw)/2, y0=62, ld=L*s, rd=R*s, depth=Math.max(ld,rd), fy=y0+depth, xr=x0+fw, T=8;
+  const frame=$('color').value==='Bronze'?'#5e4630':'#f6f6f2';
+  let g=`<defs><pattern id="mesh" width="5" height="5" patternUnits="userSpaceOnUse"><path class="p-mesh-line" d="M0 .5H5M.5 0V5"/></pattern><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path class="p-hatch" d="M0 0V9"/></pattern></defs>`;
+  g+=`<rect class="p-house" x="16" y="16" width="${W-32}" height="${y0-16}" rx="6"/><rect x="16" y="16" width="${W-32}" height="${y0-16}" rx="6" fill="url(#hatch)"/><text x="${W/2}" y="${(16+y0)/2+5}" text-anchor="middle" class="p-house-t">HOUSE</text>`;
+  if(F&&depth) g+=`<rect class="p-floor" x="${x0}" y="${y0}" width="${fw}" height="${depth}"/>`;
+  const wall=(x1,y1,x2,y2)=>{const v=x1===x2;return v?`<rect class="p-wall" x="${x1-T/2}" y="${y1}" width="${T}" height="${y2-y1}"/>`:`<rect class="p-wall" x="${x1}" y="${y1-T/2}" width="${x2-x1}" height="${T}"/>`};
+  const postsOn=(x1,y1,x2,y2,len)=>{let t='';const n=posts(len);for(let i=0;i<n;i++){const f=n>1?i/(n-1):0,cx=x1+(x2-x1)*f,cy=y1+(y2-y1)*f;t+=`<rect class="p-post" x="${cx-6}" y="${cy-6}" width="12" height="12" rx="1.5" fill="${frame}"/><rect x="${cx-2.2}" y="${cy-2.2}" width="4.4" height="4.4" fill="none" stroke="var(--ink)" stroke-width="1" opacity=".55"/>`}return t};
+  let walls='',pst='';
+  if(L){walls+=wall(x0,y0,x0,y0+ld);pst+=postsOn(x0,y0,x0,y0+ld,L)}
+  if(R){walls+=wall(xr,y0,xr,y0+rd);pst+=postsOn(xr,y0,xr,y0+rd,R)}
+  if(F){walls+=wall(x0,fy,xr,fy);pst+=postsOn(x0,fy,xr,fy,F)}
+  g+=walls;
+  if(D){const w=$('doorWall').value, dl=3*s; let door='';
+    if(w==='front'&&F){const dx=x0+fw/2-dl/2;door=`<rect class="p-gap" x="${dx}" y="${fy-T/2-1}" width="${dl}" height="${T+2}"/><path class="p-door" d="M${dx} ${fy}V${fy+dl}"/><path class="p-swing" d="M${dx+dl} ${fy}A${dl} ${dl} 0 0 1 ${dx} ${fy+dl}"/>`}
+    else if(w==='left'&&L){const dy=y0+ld/2-dl/2;door=`<rect class="p-gap" x="${x0-T/2-1}" y="${dy}" width="${T+2}" height="${dl}"/><path class="p-door" d="M${x0} ${dy}H${x0-dl}"/><path class="p-swing" d="M${x0} ${dy+dl}A${dl} ${dl} 0 0 1 ${x0-dl} ${dy}"/>`}
+    else if(w==='right'&&R){const dy=y0+rd/2-dl/2;door=`<rect class="p-gap" x="${xr-T/2-1}" y="${dy}" width="${T+2}" height="${dl}"/><path class="p-door" d="M${xr} ${dy}H${xr+dl}"/><path class="p-swing" d="M${xr} ${dy+dl}A${dl} ${dl} 0 0 0 ${xr+dl} ${dy}"/>`}
+    g+=door;}
+  g+=pst;
+  if(L) g+=`<text class="p-dimtxt" x="${x0+14}" y="${y0+ld/2+5}">${ft(L)} ft</text>`;
+  if(R) g+=`<text class="p-dimtxt" x="${xr-14}" y="${y0+rd/2+5}" text-anchor="end">${ft(R)} ft</text>`;
+  if(F) g+=`<text class="p-dimtxt" x="${x0+fw/2}" y="${fy-16}" text-anchor="middle">${ft(F)} ft</text>`;
+  g+=`<text class="p-small" x="22" y="${H-40}">Total ${ft(L+F+R)} LF · posts 6 ft max O.C.</text>`;
+  if(D) g+=`<text class="p-small" x="22" y="${H-14}">Door: ${D} x 36" on ${$('doorWall').value}</text>`;
   $('svg').innerHTML=g;
 }
-function copy(id,btn){const t=$(id).textContent;const done=()=>{btn.textContent='Copied';setTimeout(()=>btn.textContent=btn.dataset.l,1500)};
+/* Copy with confirmation */
+function copy(id,btn){const t=$(id).textContent,lab=btn.querySelector('span'),orig=lab.textContent;
+  const done=()=>{btn.classList.add('done');lab.textContent='Copied';setTimeout(()=>{btn.classList.remove('done');lab.textContent=orig},1600)};
   try{navigator.clipboard.writeText(t).then(done,()=>sel(id))}catch(e){sel(id)}}
 function sel(id){const r=document.createRange();r.selectNodeContents($(id));const s=getSelection();s.removeAllRanges();s.addRange(r)}
-['copyPrompt','copyProp'].forEach(b=>{$(b).dataset.l=$(b).textContent});
-$('copyPrompt').onclick=e=>copy('prompt',e.target); $('copyProp').onclick=e=>copy('prop',e.target);
+$('copyPrompt').onclick=e=>copy('prompt',e.currentTarget); $('copyProp').onclick=e=>copy('prop',e.currentTarget);
+/* Steppers */
+document.querySelectorAll('.sbtn').forEach(b=>b.addEventListener('click',()=>{
+  const el=$(b.dataset.for), st=parseFloat(el.step)||1, mn=el.min!==''?parseFloat(el.min):-Infinity, mx=el.max!==''?parseFloat(el.max):Infinity;
+  let v=(parseFloat(el.value)||0)+st*(+b.dataset.d); v=Math.round(v/st)*st; v=Math.min(mx,Math.max(mn,v));
+  el.value=String(c2(v)); el.dispatchEvent(new Event('input',{bubbles:true}));
+}));
+/* Segmented controls drive the hidden selects the math reads */
+document.querySelectorAll('[data-select]').forEach(g=>{
+  const sel=$(g.dataset.select), btns=[...g.querySelectorAll('[role=radio]')];
+  const sync=()=>btns.forEach(b=>{const on=b.dataset.v===sel.value;b.setAttribute('aria-checked',on);b.tabIndex=on?0:-1});
+  btns.forEach((b,i)=>{b.addEventListener('click',()=>{sel.value=b.dataset.v;sync();sel.dispatchEvent(new Event('input',{bubbles:true}))});
+    b.addEventListener('keydown',e=>{const k=e.key==='ArrowRight'||e.key==='ArrowDown'?1:e.key==='ArrowLeft'||e.key==='ArrowUp'?-1:0;if(!k)return;e.preventDefault();const n=btns[(i+k+btns.length)%btns.length];n.click();n.focus()})});
+  sync();
+});
 document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',calc));
+document.querySelectorAll('input[type=checkbox]').forEach(el=>el.addEventListener('change',calc));
+$('transom').addEventListener('click',()=>$('price').scrollIntoView({block:'start'}));
+/* Screen mode: automatic, bright sun (light), night (dark) */
+const modes=['auto','light','dark'], names={auto:'automatic',light:'bright sun',dark:'night'}, icons={auto:'#i-auto',light:'#i-sun',dark:'#i-moon'};
+function setTheme(m){if(m==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.dataset.theme=m;
+  $('themeBtn').querySelector('use').setAttribute('href',icons[m]);$('themeBtn').setAttribute('aria-label','Screen: '+names[m]+'. Tap to change.');
+  const dark=m==='dark'||(m==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);document.querySelector('meta[name=theme-color]').content=dark?'#050f17':'#0f2c42';
+  try{localStorage.setItem('qtTheme',m)}catch(e){} calc()}
+let mode='auto'; try{mode=localStorage.getItem('qtTheme')||'auto'}catch(e){}
+$('themeBtn').addEventListener('click',()=>{mode=modes[(modes.indexOf(mode)+1)%3];setTheme(mode)});
+/* Rendering */
 const RENDER_URL='https://porch-render.shipleygroup1.workers.dev/';
 let tries=0, photoBlob=null;
+const say=(t,k)=>{const m=$('renderMsg');m.textContent=t;m.className='status'+(k?' '+k:'')};
+const triesLeft=()=>{const n=3-tries;$('triesOut').textContent=n>0?`${n} rendering${n>1?'s':''} left for this job`:'No renderings left for this job. Reload the page to start a new job.'};
 try{const p=localStorage.getItem('sePass'); if(p) $('pass').value=p;}catch(e){}
 $('photo').addEventListener('change',async e=>{
   const f=e.target.files&&e.target.files[0]; if(!f) return;
@@ -201,28 +411,27 @@ $('photo').addEventListener('change',async e=>{
     const c=document.createElement('canvas'); c.width=Math.round(img.width*s); c.height=Math.round(img.height*s);
     c.getContext('2d').drawImage(img,0,0,c.width,c.height);
     photoBlob=await new Promise(r=>c.toBlob(r,'image/jpeg',0.9));
-    $('photoPrev').src=c.toDataURL('image/jpeg',0.7); $('photoPrev').hidden=false; $('renderMsg').textContent='Photo ready.';
-  }catch(err){photoBlob=null;$('renderMsg').textContent='That photo could not be opened. Try another photo.';}
+    $('photoPrev').src=c.toDataURL('image/jpeg',0.7); $('photoPrev').hidden=false; $('dropZone').querySelector('b').textContent='Change photo'; say('Photo ready.','good');
+  }catch(err){photoBlob=null;say('That photo could not be opened. Try another photo.','bad');}
 });
 $('renderBtn').addEventListener('click',async()=>{
-  const msg=$('renderMsg');
-  if(!photoBlob){msg.textContent='Add a porch photo first.';return}
-  const pass=$('pass').value.trim(); if(!pass){msg.textContent='Enter the passcode from Tom.';return}
-  if(tries>=3){msg.textContent='3 renderings made for this job. Reload the page to start a new job.';return}
+  if(!photoBlob){say('Add a porch photo first.','bad');return}
+  const pass=$('pass').value.trim(); if(!pass){say('Enter the passcode from Tom.','bad');return}
+  if(tries>=3){say('3 renderings made for this job. Reload the page to start a new job.','bad');return}
   try{localStorage.setItem('sePass',pass)}catch(e){}
-  const btn=$('renderBtn'); btn.disabled=true; btn.textContent='Making rendering...'; msg.textContent='Working on it. This takes about 30-60 seconds.';
+  const btn=$('renderBtn'), lab=btn.querySelector('span'); btn.disabled=true; lab.textContent='Making rendering...'; say('Working on it. This takes about 30 to 60 seconds.');
   try{
     const fd=new FormData(); fd.append('photo',photoBlob,'porch.jpg'); fd.append('prompt',$('prompt').textContent);
     const r=await fetch(RENDER_URL,{method:'POST',headers:{'X-Passcode':pass},body:fd});
     const d=await r.json().catch(()=>({}));
-    if(!r.ok||!d.image){msg.textContent=d.error||'The rendering failed. Try again, or use the ChatGPT app backup below.'; if(r.status===401){try{localStorage.removeItem('sePass')}catch(e){}} return}
-    tries++; $('renderImg').src=d.image; $('renderImg').hidden=false; $('saveImg').href=d.image; $('saveImg').hidden=false;
-    msg.textContent='Done. Show the customer. To save it, tap Save picture, or press and hold the picture.';
-  }catch(err){msg.textContent='No connection. Check signal and try again, or use the ChatGPT app backup below.'}
-  finally{btn.disabled=false; btn.textContent='Make rendering'}
+    if(!r.ok||!d.image){say(d.error||'The rendering failed. Try again, or use the ChatGPT app backup below.','bad'); if(r.status===401){try{localStorage.removeItem('sePass')}catch(e){}} return}
+    tries++; triesLeft(); $('renderImg').src=d.image; $('renderImg').hidden=false; $('saveImg').href=d.image; $('saveImg').hidden=false;
+    say('Done. Show the customer. To save it, tap Save picture, or press and hold the picture.','good');
+  }catch(err){say('No connection. Check signal and try again, or use the ChatGPT app backup below.','bad')}
+  finally{btn.disabled=false; lab.textContent='Make rendering'}
 });
 function route(){calc()}
-addEventListener('hashchange',route); route();
+addEventListener('hashchange',route); setTheme(mode);
 </script>
 
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>{navigator.serviceWorker.register('/quote-tool-sw.js',{scope:'/quote-tool'}).catch(()=>{})})}</script>

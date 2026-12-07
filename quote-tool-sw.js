@@ -1,5 +1,5 @@
-﻿// Porch Quote Builder offline support: keeps the quote tool working with no signal.
-const CACHE = 'porch-quote-v2';
+// Porch Quote Builder offline support: keeps the quote tool working with no signal.
+const CACHE = 'porch-quote-v3';
 const SHELL = ['/quote-tool', '/quote-tool.html', '/quote-tool.webmanifest', '/quote-tool-icon-192.png', '/quote-tool-icon-512.png', '/quote-tool-icon-180.png', '/quote-tool-icon-maskable-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(SHELL.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));

@@ -1,0 +1,17 @@
+{
+  "name": "Porch Quote Builder",
+  "short_name": "Porch Quote",
+  "description": "On-site screened porch quote, drawing and rendering for Simply Enclosures.",
+  "id": "/quote-tool",
+  "start_url": "/quote-tool",
+  "scope": "/quote-tool",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#eef2f2",
+  "theme_color": "#0e6b74",
+  "icons": [
+    {"src": "/quote-tool-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/quote-tool-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/quote-tool-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

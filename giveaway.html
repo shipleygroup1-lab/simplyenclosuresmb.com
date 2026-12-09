@@ -70,7 +70,7 @@ footer{padding-block:1.6rem;display:flex;justify-content:space-between;gap:1rem;
 <ul class="facts">
 <li>Up to 25 linear feet of screen + 1 standard screen door</li>
 <li>Aluminum framing in white or bronze, installed by our crew</li>
-<li>For homeowners with an existing covered porch or patio</li>
+<li><strong>Your home must already have a covered porch or patio</strong> (roof + floor)</li>
 <li>One entry per household. Winner drawn live on Facebook</li>
 </ul>
 <div class="dates">
@@ -102,6 +102,10 @@ footer{padding-block:1.6rem;display:flex;justify-content:space-between;gap:1rem;
 </select></label>
 <label>Zip<input type="text" name="zip" inputmode="numeric" autocomplete="postal-code" required></label>
 </div>
+<label>Do you have an existing covered porch or patio? (a roof over it and a floor under it)<select name="covered" required>
+<option value="">Choose…</option><option value="Yes">Yes, it already has a roof and a floor</option><option value="No">No, I don't have a covered porch</option>
+</select></label>
+<p class="fine" style="margin:-.3rem 0 0">Required to enter. The prize screens in a porch that's already covered. We don't build the roof or floor.</p>
 <div class="row2">
 <label>About how big is the porch?<select name="porch_size">
 <option>Not sure</option><option>Small (up to about 25 feet of openings)</option><option>Medium (about 25 to 40 feet)</option><option>Large (over 40 feet)</option>
@@ -157,8 +161,11 @@ footer{padding-block:1.6rem;display:flex;justify-content:space-between;gap:1rem;
     var miss=[['first_name','first name'],['last_name','last name'],['phone','phone'],['email','email'],['street','street address'],['town','town'],['zip','zip']].filter(function(x){return !v(x[0])}).map(function(x){return x[1]});
     if(miss.length){m.textContent='Please add your '+miss.join(', ')+'.';return}
     if(!/^\S+@\S+\.\S+$/.test(v('email'))){m.textContent='That email doesn\'t look right. Please check it.';return}
+    if(!v('covered')){m.textContent='Please tell us if you have an existing covered porch or patio.';return}
+    if(v('covered')!=='Yes'){m.textContent='Sorry, this drawing is only for homes that already have a covered porch or patio. Want a new covered porch built? Call us at 843-274-2359.';return}
+    if(/\b(no|don'?t have a|do not have a|without a)\s+(covered\s+)?(porch|patio)\b/i.test(v('notes'))){m.textContent='Your note says you don\'t have a porch. This drawing is only for homes that already have a covered porch or patio. Questions? Call 843-274-2359.';return}
     if(!f.elements.owner.checked||!f.elements.rules.checked){m.textContent='Please check the two required boxes.';return}
-    var note='GIVEAWAY ENTRY 2027 | Porch size: '+v('porch_size')+' | HOA: '+v('hoa')+' | Call/text OK: '+(f.elements.sms_ok.checked?'YES':'NO')+(v('notes')?' | Notes: '+v('notes'):'');
+    var note='GIVEAWAY ENTRY 2027 | Covered porch: YES | Porch size: '+v('porch_size')+' | HOA: '+v('hoa')+' | Call/text OK: '+(f.elements.sms_ok.checked?'YES':'NO')+(v('notes')?' | Notes: '+v('notes'):'');
     var data=new URLSearchParams({src:'se-giveaway-2027',first_name:v('first_name'),last_name:v('last_name'),phone:v('phone'),email:v('email'),street:v('street'),town:v('town'),state:'SC',zip:v('zip'),
       porch_size:v('porch_size'),hoa:v('hoa'),sms_ok:f.elements.sms_ok.checked?'yes':'no',notes:v('notes'),design:note,entered_at:new Date().toISOString()});
     var btn=f.querySelector('button[type="submit"]'); btn.disabled=true; m.textContent='Sending your entry…';

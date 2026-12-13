@@ -507,6 +507,7 @@ footer{border-top:1px solid var(--line);padding-block:1.5rem;display:flex;justif
     if(missing.length){m.textContent='Please add your '+missing.join(', ')+'.';return}
     if(f.elements.company_site && f.elements.company_site.value){m.textContent='Thanks!';return} // hidden trap field: only bots fill it
     if(!/^\S+@\S+\.\S+$/.test(v('email'))){m.textContent='That email doesn\'t look right. Please check it.';return}
+    var pd=v('phone').replace(/\D/g,''); if(pd.length===11&&pd.charAt(0)==='1')pd=pd.slice(1); if(pd.length!==10){m.textContent='Please enter a 10-digit phone number.';return}
     var r=rows(), get=function(k){for(var i=0;i<r.length;i++)if(r[i][0]===k)return r[i][1];return ''};
     var design='Porch builder design: '+r.map(function(x){return x[0]+': '+x[1]}).join(' | ')+(v('notes')?' | Customer notes: '+v('notes'):'');
     var data=new URLSearchParams({src:'se-porch-builder-v1',first_name:v('first_name'),last_name:v('last_name'),phone:v('phone'),email:v('email'),street:v('street'),town:f.elements.town.value,state:'SC',zip:v('zip'),

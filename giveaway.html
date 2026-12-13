@@ -161,6 +161,7 @@ footer{padding-block:1.6rem;display:flex;justify-content:space-between;gap:1rem;
     var miss=[['first_name','first name'],['last_name','last name'],['phone','phone'],['email','email'],['street','street address'],['town','town'],['zip','zip']].filter(function(x){return !v(x[0])}).map(function(x){return x[1]});
     if(miss.length){m.textContent='Please add your '+miss.join(', ')+'.';return}
     if(!/^\S+@\S+\.\S+$/.test(v('email'))){m.textContent='That email doesn\'t look right. Please check it.';return}
+    var pd=v('phone').replace(/\D/g,''); if(pd.length===11&&pd.charAt(0)==='1')pd=pd.slice(1); if(pd.length!==10){m.textContent='Please enter a 10-digit phone number.';return}
     if(!v('covered')){m.textContent='Please tell us if you have an existing covered porch or patio.';return}
     if(v('covered')!=='Yes'){m.textContent='Sorry, this drawing is only for homes that already have a covered porch or patio. Want a new covered porch built? Call us at 843-274-2359.';return}
     if(/\b(no|don'?t have a|do not have a|without a)\s+(covered\s+)?(porch|patio)\b/i.test(v('notes'))){m.textContent='Your note says you don\'t have a porch. This drawing is only for homes that already have a covered porch or patio. Questions? Call 843-274-2359.';return}

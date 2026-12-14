@@ -8,6 +8,18 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
+<!-- Meta Pixel (dataset "Shipley Contractors Website") -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1390321919948234');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1390321919948234&ev=PageView&noscript=1"></noscript>
+<!-- End Meta Pixel -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Win a $3,655 Screened Porch | Free Drawing | Simply Enclosures</title>
@@ -171,6 +183,8 @@ footer{padding-block:1.6rem;display:flex;justify-content:space-between;gap:1rem;
       porch_size:v('porch_size'),hoa:v('hoa'),sms_ok:f.elements.sms_ok.checked?'yes':'no',notes:v('notes'),design:note,entered_at:new Date().toISOString()});
     var btn=f.querySelector('button[type="submit"]'); btn.disabled=true; m.textContent='Sending your entry…';
     fetch(HOOK,{method:'POST',mode:'no-cors',body:data}).then(function(){
+      // Tell Meta an entry happened (no name, phone, email or address is sent to Meta).
+      if(window.fbq){fbq('track','Lead',{content_name:'Giveaway 2027 Entry'});}
       f.reset(); m.textContent='You\'re entered! Good luck. Watch the live drawing Friday, Jan 29 at 7 PM on our Facebook page. Want to send porch photos? Text them to 843-274-2359.';
     },function(){m.textContent='Something went wrong. Please try again or call 843-274-2359.'}).finally(function(){btn.disabled=false});
   });

@@ -250,4 +250,5 @@ footer a{color:#fff;text-decoration:none;font-weight:700}
 
 <div class="callbar"><a href="tel:+18432742359">Call Now</a><a href="book.html">Free Estimate</a></div>
 <script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="tel:"]');if(a&&typeof gtag==='function')gtag('event','phone_click',{link_url:a.href});});</script>
 </body></html>

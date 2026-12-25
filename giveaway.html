@@ -64,6 +64,9 @@ section{padding-block:clamp(2rem,5vw,3.5rem);border-top:1px solid var(--line)}
 h3{font-family:var(--display);font-size:1.6rem;margin:0 0 1rem}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}.steps .n{font-family:var(--display);font-size:2.2rem;color:var(--accent);line-height:1}.steps b{display:block;margin:.4rem 0 .2rem}.steps p{margin:0;color:var(--marsh)}
 .faq details{border-bottom:1px solid var(--line);padding-block:.9rem}.faq summary{cursor:pointer;font-weight:700;list-style:none}.faq summary::-webkit-details-marker{display:none}.faq p{margin:.5rem 0 0;color:var(--marsh)}
+.need{border-left:4px solid var(--gold);padding-left:.8rem;margin:1rem 0 0;color:var(--marsh);max-width:46ch}
+.hero .wrap{grid-template-rows:auto 1fr;row-gap:1.6rem}.card{grid-column:2;grid-row:1/span 2}.more{grid-column:1}.more figure{margin:0 0 1.2rem}.more h3{font-size:1.3rem;margin:0}.more figure img{height:auto}
+@media (max-width:860px){.hero .wrap{grid-template-rows:none}.card,.more{grid-column:1;grid-row:auto}.hero{padding-top:1.1rem}.hero .wrap{gap:1.3rem}h1{margin:.7rem 0 .6rem;font-size:2.15rem}.lede{margin:0;font-size:1.02rem;line-height:1.5}.need{font-size:.95rem;line-height:1.45;margin-top:.7rem}.card{padding:1.1rem}form .row2.keep{grid-template-columns:1fr 1fr}}
 footer{padding-block:1.6rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-top:1px solid var(--line)}
 @media (max-width:860px){.hero .wrap,.steps{grid-template-columns:1fr}.dates{grid-template-columns:1fr}.row2{grid-template-columns:1fr}}
 </style>
@@ -79,18 +82,8 @@ footer{padding-block:1.6rem;display:flex;justify-content:space-between;gap:1rem;
 <span class="badge">FREE DRAWING · NO PURCHASE NECESSARY</span>
 <h1>Win a <em>$3,655</em> screened porch.</h1>
 <p class="lede">We're giving away one screened porch to a Horry or Georgetown County homeowner. It's free to enter, and everyone who doesn't win gets a <strong>$250 Porch Upgrade Credit</strong>.</p>
-<ul class="facts">
-<li>Up to 25 linear feet of screen + 1 standard screen door</li>
-<li>Aluminum framing in white or bronze, installed by our crew</li>
-<li><strong>Your home must already have a covered porch or patio</strong> (roof + floor)</li>
-<li>One entry per household. Winner drawn live on Facebook</li>
-</ul>
-<div class="dates">
-<div><b>Dec 7</b><span>Entries open</span></div>
-<div><b>Jan 24</b><span>Entries close, 11:59 PM</span></div>
-<div><b>Jan 29, 7 PM</b><span>Live drawing</span></div>
-</div>
-<figure><img src="images/porch-white-evening.jpg" alt="White aluminum screened porch installed by Simply Enclosures" width="1000" height="750"></figure>
+<p class="need"><strong>Your home must already have a covered porch or patio.</strong> Enter by Jan 24. Live drawing Jan 29.</p>
+
 </div>
 
 <div class="card" id="enter">
@@ -98,7 +91,7 @@ footer{padding-block:1.6rem;display:flex;justify-content:space-between;gap:1rem;
 <p class="fine" style="margin:0">Takes about a minute. Read the <a href="giveaway-rules.html">Official Rules</a>.</p>
 <div id="closed" class="closed" hidden></div>
 <form id="gf" novalidate>
-<div class="row2">
+<div class="row2 keep">
 <label>First name<input type="text" name="first_name" autocomplete="given-name" required></label>
 <label>Last name<input type="text" name="last_name" autocomplete="family-name" required></label>
 </div>
@@ -118,22 +111,28 @@ footer{padding-block:1.6rem;display:flex;justify-content:space-between;gap:1rem;
 <option value="">Choose…</option><option value="Yes">Yes, it already has a roof and a floor</option><option value="No">No, I don't have a covered porch</option>
 </select></label>
 <p class="fine" style="margin:-.3rem 0 0">Required to enter. The prize screens in a porch that's already covered. We don't build the roof or floor.</p>
-<div class="row2">
-<label>About how big is the porch?<select name="porch_size">
-<option>Not sure</option><option>Small (up to about 25 feet of openings)</option><option>Medium (about 25 to 40 feet)</option><option>Large (over 40 feet)</option>
-</select></label>
-<label>HOA?<select name="hoa"><option>Not sure</option><option>Yes</option><option>No</option></select></label>
-</div>
-<label>Anything we should know? (optional)<textarea name="notes" placeholder="Bugs, pets, how you'd use the porch…"></textarea></label>
 <input class="hp" type="text" name="company_site" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label class="check"><input type="checkbox" name="owner" required> I own this home in Horry or Georgetown County, SC, and the porch already has a roof over it.</label>
-<label class="check"><input type="checkbox" name="rules" required> I'm 18 or older and I agree to the <a href="giveaway-rules.html">Official Rules</a>.</label>
+<label class="check"><input type="checkbox" name="rules" required> <span>I'm 18 or older and I agree to the <a href="giveaway-rules.html">Official Rules</a>.</span></label>
 <label class="check"><input type="checkbox" name="sms_ok"> Optional: Simply Crafted Construction LLC may call and text me about my entry and my porch project, including with automated technology. Not required to enter. Message and data rates may apply. Reply STOP to opt out.</label>
 <button class="btn" type="submit">Enter the drawing</button>
 <p class="msg" id="gmsg" role="status" aria-live="polite"></p>
 <p class="fine">No purchase necessary. A purchase will not improve your chances. Not sponsored by or associated with Facebook, Instagram or Meta. Prize: standard screen enclosure up to 25 linear feet + 1 standard door on an existing covered porch (ARV $3,655); upgrades and permit fees, if any, not included. Odds depend on the number of entries. <a href="privacy.html">Privacy policy</a>.</p>
 </form>
 </div>
+<div class="more"><figure><img src="images/porch-white-evening.jpg" alt="White aluminum screened porch installed by Simply Enclosures" width="1000" height="750"></figure><div><h3>What you can win</h3>
+<ul class="facts">
+<li>Up to 25 linear feet of screen + 1 standard screen door</li>
+<li>Aluminum framing in white or bronze, installed by our crew</li>
+<li><strong>Your home must already have a covered porch or patio</strong> (roof + floor)</li>
+<li>One entry per household. Winner drawn live on Facebook</li>
+</ul>
+<div class="dates">
+<div><b>Dec 7</b><span>Entries open</span></div>
+<div><b>Jan 24</b><span>Entries close, 11:59 PM</span></div>
+<div><b>Jan 29, 7 PM</b><span>Live drawing</span></div>
+</div>
+</div></div>
 </div></header>
 
 <main class="wrap">
@@ -177,15 +176,15 @@ footer{padding-block:1.6rem;display:flex;justify-content:space-between;gap:1rem;
     var pd=v('phone').replace(/\D/g,''); if(pd.length===11&&pd.charAt(0)==='1')pd=pd.slice(1); if(pd.length!==10){m.textContent='Please enter a 10-digit phone number.';return}
     if(!v('covered')){m.textContent='Please tell us if you have an existing covered porch or patio.';return}
     if(v('covered')!=='Yes'){m.textContent='Sorry, this drawing is only for homes that already have a covered porch or patio. Want a new covered porch built? Call us at 843-274-2359.';return}
-    if(/\b(no|don'?t have a|do not have a|without a)\s+(covered\s+)?(porch|patio)\b/i.test(v('notes'))){m.textContent='Your note says you don\'t have a porch. This drawing is only for homes that already have a covered porch or patio. Questions? Call 843-274-2359.';return}
     if(!f.elements.owner.checked||!f.elements.rules.checked){m.textContent='Please check the two required boxes.';return}
-    var note='GIVEAWAY ENTRY 2027 | Covered porch: YES | Porch size: '+v('porch_size')+' | HOA: '+v('hoa')+' | Call/text OK: '+(f.elements.sms_ok.checked?'YES':'NO')+(v('notes')?' | Notes: '+v('notes'):'');
+    var note='GIVEAWAY ENTRY 2027 | Covered porch: YES | Call/text OK: '+(f.elements.sms_ok.checked?'YES':'NO');
     var data=new URLSearchParams({src:'se-giveaway-2027',first_name:v('first_name'),last_name:v('last_name'),phone:v('phone'),email:v('email'),street:v('street'),town:v('town'),state:'SC',zip:v('zip'),
-      porch_size:v('porch_size'),hoa:v('hoa'),sms_ok:f.elements.sms_ok.checked?'yes':'no',notes:v('notes'),design:note,entered_at:new Date().toISOString()});
+      porch_size:'Not asked',hoa:'Not asked',sms_ok:f.elements.sms_ok.checked?'yes':'no',notes:'',design:note,entered_at:new Date().toISOString()});
     var btn=f.querySelector('button[type="submit"]'); btn.disabled=true; m.textContent='Sending your entry…';
     fetch(HOOK,{method:'POST',mode:'no-cors',body:data}).then(function(){
       // Tell Meta an entry happened (no name, phone, email or address is sent to Meta).
       if(window.fbq){fbq('track','Lead',{content_name:'Giveaway 2027 Entry'});}
+      if(typeof gtag==='function'){gtag('event','generate_lead',{form_name:'giveaway_2027'});}
       f.reset(); m.textContent='You\'re entered! Good luck. Watch the live drawing Friday, Jan 29 at 7 PM on our Facebook page. Want to send porch photos? Text them to 843-274-2359.';
     },function(){m.textContent='Something went wrong. Please try again or call 843-274-2359.'}).finally(function(){btn.disabled=false});
   });

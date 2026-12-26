@@ -55,6 +55,7 @@ label{font-weight:600;font-size:.92rem;display:grid;gap:.3rem}
 input[type=text],input[type=tel],input[type=email],select,textarea{width:100%;font:inherit;padding:.7rem .8rem;border:1px solid #b9d3df;border-radius:8px;background:#fff;color:var(--carbon)}
 textarea{min-height:80px}
 .check{display:flex;gap:.6rem;align-items:flex-start;font-weight:500;font-size:.9rem}.check input{margin-top:.25rem;flex:0 0 auto}
+.ask{border:1px solid #b9d3df;border-radius:10px;padding:.8rem .9rem .9rem;margin:0;min-width:0;display:grid;gap:.55rem}.ask legend{font-weight:700;font-size:.95rem;padding:0 .3rem}.ask .req{font-weight:600;color:var(--accent-dk)}.ask .check{font-size:1rem;padding:.35rem 0}.ask .check input{width:20px;height:20px;margin-top:.15rem}.ask p{margin:0}.ask.miss{border:2px solid #b3261e}
 .btn{display:inline-flex;justify-content:center;padding:1rem 1.6rem;border-radius:999px;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:1.05rem;border:0;cursor:pointer}.btn:hover{background:var(--accent-dk)}.btn:disabled{opacity:.6;cursor:wait}
 .msg{font-weight:700;color:var(--accent-dk);min-height:1.2em}
 .fine{font-size:.8rem;color:var(--muted);line-height:1.45}
@@ -114,7 +115,12 @@ footer{padding-block:1.6rem;display:flex;justify-content:space-between;gap:1rem;
 <input class="hp" type="text" name="company_site" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label class="check"><input type="checkbox" name="owner" required> I own this home in Horry or Georgetown County, SC, and the porch already has a roof over it.</label>
 <label class="check"><input type="checkbox" name="rules" required> <span>I'm 18 or older and I agree to the <a href="giveaway-rules.html">Official Rules</a>.</span></label>
-<label class="check"><input type="checkbox" name="sms_ok"> Optional: Simply Crafted Construction LLC may call and text me about my entry and my porch project, including with automated technology. Not required to enter. Message and data rates may apply. Reply STOP to opt out.</label>
+<fieldset class="ask" id="smsq">
+<legend>May we call and text you about your entry and your porch project? <span class="req">(please choose one)</span></legend>
+<label class="check"><input type="radio" name="sms_ok" value="yes" required> <span><strong>Yes</strong>, you can call and text me.</span></label>
+<label class="check"><input type="radio" name="sms_ok" value="no" required> <span><strong>No</strong>, please don't call or text me. Email me instead.</span></label>
+<p class="fine">Either answer enters you in the drawing. By choosing Yes, you agree that Simply Crafted Construction LLC (Simply Enclosures) may call and text the number above about your entry and your porch project, including with automated technology. Not required to enter or to buy anything. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. If you're drawn as the winner, we'll call and email you either way.</p>
+</fieldset>
 <button class="btn" type="submit">Enter the drawing</button>
 <p class="msg" id="gmsg" role="status" aria-live="polite"></p>
 <p class="fine">No purchase necessary. A purchase will not improve your chances. Not sponsored by or associated with Facebook, Instagram or Meta. Prize: standard screen enclosure up to 25 linear feet + 1 standard door on an existing covered porch (ARV $3,655); upgrades and permit fees, if any, not included. Odds depend on the number of entries. <a href="privacy.html">Privacy policy</a>.</p>
@@ -151,7 +157,7 @@ footer{padding-block:1.6rem;display:flex;justify-content:space-between;gap:1rem;
 </section>
 </main>
 
-<footer class="wrap"><span class="mono muted">&copy; Simply Enclosures &middot; Simply Crafted Construction LLC &middot; SC Lic. #63242</span><span class="mono muted"><a href="/">Home</a> &middot; <a href="giveaway-rules.html">Official Rules</a> &middot; <a href="privacy.html">Privacy</a></span><span class="gbp-map" style="flex-basis:100%;margin-top:10px"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d523073.6276962612!2d-78.8581876!3d33.65450855!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x65e73e46089b07cf%3A0x55c2d8f232c8a0ee!2sSimply%20Enclosures!5e1!3m2!1sen!2sus!4v1797416155871!5m2!1sen!2sus" title="Simply Enclosures on Google Maps" width="360" height="200" style="border:0;max-width:100%;border-radius:8px" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></span>
+<footer class="wrap"><span class="mono muted">&copy; Simply Enclosures &middot; Simply Crafted Construction LLC &middot; SC Specialty Contractor License #63242</span><span class="mono muted"><a href="/">Home</a> &middot; <a href="giveaway-rules.html">Official Rules</a> &middot; <a href="privacy.html">Privacy</a></span><span class="gbp-map" style="flex-basis:100%;margin-top:10px"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d523073.6276962612!2d-78.8581876!3d33.65450855!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x65e73e46089b07cf%3A0x55c2d8f232c8a0ee!2sSimply%20Enclosures!5e1!3m2!1sen!2sus!4v1797416155871!5m2!1sen!2sus" title="Simply Enclosures on Google Maps" width="360" height="200" style="border:0;max-width:100%;border-radius:8px" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></span>
 </footer>
 
 <script>
@@ -177,9 +183,13 @@ footer{padding-block:1.6rem;display:flex;justify-content:space-between;gap:1rem;
     if(!v('covered')){m.textContent='Please tell us if you have an existing covered porch or patio.';return}
     if(v('covered')!=='Yes'){m.textContent='Sorry, this drawing is only for homes that already have a covered porch or patio. Want a new covered porch built? Call us at 843-274-2359.';return}
     if(!f.elements.owner.checked||!f.elements.rules.checked){m.textContent='Please check the two required boxes.';return}
-    var note='GIVEAWAY ENTRY 2027 | Covered porch: YES | Call/text OK: '+(f.elements.sms_ok.checked?'YES':'NO');
+    // Call/text choice: must be answered. Nothing is pre-selected, and blank is never turned into a NO or a YES.
+    var sms=f.elements.sms_ok.value, smsq=document.getElementById('smsq');
+    smsq.classList.toggle('miss',!sms);
+    if(sms!=='yes'&&sms!=='no'){m.textContent='Please choose Yes or No for calls and texts. Either answer enters you.';smsq.scrollIntoView({block:'center'});f.elements.sms_ok[0].focus({preventScroll:true});return}
+    var note='GIVEAWAY ENTRY 2027 | Covered porch: YES | Call/text OK: '+(sms==='yes'?'YES':'NO - do not call or text');
     var data=new URLSearchParams({src:'se-giveaway-2027',first_name:v('first_name'),last_name:v('last_name'),phone:v('phone'),email:v('email'),street:v('street'),town:v('town'),state:'SC',zip:v('zip'),
-      porch_size:'Not asked',hoa:'Not asked',sms_ok:f.elements.sms_ok.checked?'yes':'no',notes:'',design:note,entered_at:new Date().toISOString()});
+      sms_ok:sms,form_version:'2026-12-26',notes:'',design:note,entered_at:new Date().toISOString()});
     var btn=f.querySelector('button[type="submit"]'); btn.disabled=true; m.textContent='Sending your entry…';
     fetch(HOOK,{method:'POST',mode:'no-cors',body:data}).then(function(){
       // Tell Meta an entry happened (no name, phone, email or address is sent to Meta).

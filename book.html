@@ -63,6 +63,27 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   }
 </script>
 <script src="reveal.js" defer></script>
+<style>
+/* Short estimate form */
+#free-estimate{scroll-margin-top:125px}
+.qf{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;text-align:left;margin:0}
+.qf label{display:grid;gap:6px;font-weight:700;font-size:15px;color:var(--qf-label);min-width:0}
+.qf input,.qf select{font:inherit;font-weight:400;font-size:16px;height:50px;padding:0 14px;width:100%;min-width:0;border:1px solid #8AA3B3;border-radius:6px;background:#fff;color:#1d2f3d}
+.qf input:focus-visible,.qf select:focus-visible{outline:3px solid var(--qf-accent);outline-offset:1px}
+.qf [aria-invalid=true]{border:2px solid #B3261E}
+.qf .wide{grid-column:1/-1}
+.qf button{font-family:inherit;font-size:17px;min-height:54px;width:100%;border:0;justify-content:center;cursor:pointer}
+.qf button:disabled{opacity:.6;cursor:default}
+.qf .qmsg{grid-column:1/-1;margin:0;font-weight:700;color:#B3261E;font-size:16px;line-height:1.45}
+.qf .qmsg:empty{display:none}
+.qf .qmsg.ok{color:#17603A}
+.qf .fine{grid-column:1/-1;margin:0;font-size:13px;line-height:1.5;color:#4d6170}
+.qf .trap{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.qalt{margin:18px 0 0!important;font-size:15px;line-height:1.5;color:#4d6170;text-align:left}
+.qalt a{font-weight:700}
+@media(max-width:600px){.qf{grid-template-columns:1fr}}
+.card{--qf-label:#123b5d;--qf-accent:#1599d1}.card .qf p{margin:0}.card .qf .btn{background:#0b6a94}
+</style>
 </head>
 <body>
 <header>
@@ -84,10 +105,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="wrap">
       <div class="eyebrow" data-reveal>Free On-Site Estimate</div>
       <h1 data-reveal>Book Your Free Estimate</h1>
-      <p data-reveal>Tell us about your porch and pick a preferred date. We'll confirm your visit, measure the space and walk you through your options.</p>
+      <p data-reveal>Tell us what you need and we'll call you. We'll set up a visit, measure the space and walk you through your options.</p>
       <div class="steps">
-        <div data-reveal><b>1. Request a visit</b>Share your porch details and a preferred date.</div>
-        <div data-reveal><b>2. We confirm</b>We reach out to lock in your appointment.</div>
+        <div data-reveal><b>1. Request a visit</b>Send the short form below.</div>
+        <div data-reveal><b>2. We confirm</b>We call you to set a time.</div>
         <div data-reveal><b>3. Measure &amp; plan</b>We measure the openings and give you a clear price.</div>
       </div>
     </div>
@@ -95,12 +116,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
   <section class="main">
     <div class="wrap">
-      <div class="card" data-reveal="zoom">
-        <h2>Ready to enjoy your porch more?</h2>
-        <p>Our secure booking form takes about two minutes. Photos of your porch help us prepare.</p>
-        <a class="btn" href="https://simplycrafted.dripjobs.com">Open the Booking Form →</a><a class="btn outline" href="tel:+18432742359">Call 843-274-2359</a>
-        <p class="small consent" style="font-size:12px;line-height:1.45;color:#5b6573">By booking, you agree that Simply Crafted Construction LLC may call and text you at the number you provided about your request, including with automated technology and an AI-generated voice. Consent is not required to make a purchase. Message and data rates may apply. Reply STOP to opt out of texts, or tell us on any call to stop calling.</p>
-<p class="small">Prefer email? <a href="mailto:info@simplyenclosuresmb.com" style="color:var(--blue);font-weight:700">info@simplyenclosuresmb.com</a></p>
+      <div class="card" id="free-estimate">
+        <h2>Get your free estimate</h2>
+        <p>Four quick answers. We'll call you to set up a visit, and we do all the measuring.</p>
+<form class="qf" id="qf" novalidate>
+  <label for="q-name">Your name<input id="q-name" name="name" autocomplete="name"></label>
+  <label for="q-phone">Phone<input id="q-phone" name="phone" type="tel" autocomplete="tel"></label>
+  <label for="q-town">Town<select id="q-town" name="town"><option value="">Choose…</option><option>Myrtle Beach</option><option>North Myrtle Beach</option><option>Conway</option><option>Carolina Forest</option><option>Surfside Beach</option><option>Garden City</option><option>Murrells Inlet</option><option>Pawleys Island</option><option>Georgetown</option><option>Little River</option><option>Longs</option><option>Loris</option><option>Aynor</option><option>Socastee</option><option>Another town</option></select></label>
+  <label for="q-project">What do you need?<select id="q-project" name="project"><option value="">Choose…</option><option>Screen in a porch I already have</option><option>Build a new porch</option><option>Repair or replace screens</option><option>Eze-Breeze or a sunroom</option><option>Something else, or not sure</option></select></label>
+  <input class="trap" type="text" name="company_site" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <div class="wide"><button class="btn" type="submit">Get my free estimate</button></div>
+  <p class="qmsg" id="qmsg" role="status" aria-live="polite"></p>
+  <p class="fine">By sending this form, you agree that Simply Crafted Construction LLC may call and text you at the number you provided about your request, including with automated technology and an AI-generated voice. Consent is not required to make a purchase. Message and data rates may apply. Reply STOP to opt out of texts, or tell us on any call to stop calling. <a href="privacy.html">Privacy</a></p>
+</form>
+        <p class="qalt">Want to pick a date and add photos? <a href="https://simplycrafted.dripjobs.com">Use the full booking form</a>. Or call <a href="tel:+18432742359">843-274-2359</a> or email <a href="mailto:info@simplyenclosuresmb.com">info@simplyenclosuresmb.com</a>.</p>
       </div>
       <div class="card" data-reveal style="margin-top:24px;text-align:left">
         <h2>Text us a photo for a free quote</h2>
@@ -138,5 +167,33 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </footer>
 <div class="callbar"><a href="tel:+18432742359">Call Now</a><a href="https://simplycrafted.dripjobs.com">Book Online</a></div>
 <script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="tel:"]');if(a&&typeof gtag==='function')gtag('event','phone_click',{link_url:a.href});});</script>
+<script>
+(function(){
+  // Leads go to the Zapier workflow "Website short form to DripJobs": email to Tom + DripJobs lead.
+  var HOOK='https://hooks.zapier.com/hooks/catch/28769629/Xu06rCGM77ephs49/';
+  var f=document.getElementById('qf'),m=document.getElementById('qmsg'),b=f.querySelector('button'),started=false;
+  function track(n){if(typeof gtag==='function')gtag('event',n,{form_name:'se_estimate'})}
+  function say(t,ok){m.className='qmsg'+(ok?' ok':'');m.textContent=t}
+  f.addEventListener('focusin',function(){if(!started){started=true;track('estimate_form_start')}});
+  f.addEventListener('input',function(e){e.target.removeAttribute('aria-invalid')});
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var v=function(n){return f.elements[n].value.trim()},bad=[];
+    var ph=v('phone').replace(/\D/g,'');if(ph.length===11&&ph.charAt(0)==='1')ph=ph.slice(1);
+    [['name',v('name'),'your name'],['phone',ph.length===10,'a 10-digit phone number'],['town',v('town'),'your town'],['project',v('project'),'what you need']].forEach(function(x){
+      if(x[1])f.elements[x[0]].removeAttribute('aria-invalid');else{f.elements[x[0]].setAttribute('aria-invalid','true');bad.push(x)}
+    });
+    if(bad.length){say('Please add '+bad.map(function(x){return x[2]}).join(', ')+'.');f.elements[bad[0][0]].focus();return}
+    if(v('company_site')){say('Thanks!',true);return} // hidden trap field: only bots fill it
+    var parts=v('name').split(/\s+/),data=new URLSearchParams({src:'se-book-short-form-v1',name:v('name'),first_name:parts[0],last_name:parts.slice(1).join(' '),phone:ph,town:v('town'),project:v('project'),page:location.pathname});
+    b.disabled=true;say('Sending…',true);
+    fetch(HOOK,{method:'POST',mode:'no-cors',body:data}).then(function(){
+      track('generate_lead');f.reset();say('Got it, thank you! We\'ll call you to set up your free estimate.',true);
+    }).catch(function(){
+      say('Sorry, that didn\'t send. Please call or text us at 843-274-2359.');
+    }).then(function(){b.disabled=false});
+  });
+})();
+</script>
 </body>
 </html>

@@ -180,6 +180,11 @@ footer{padding-block:1.6rem;display:flex;justify-content:space-between;gap:1rem;
     if(miss.length){m.textContent='Please add your '+miss.join(', ')+'.';return}
     if(!/^\S+@\S+\.\S+$/.test(v('email'))){m.textContent='That email doesn\'t look right. Please check it.';return}
     var pd=v('phone').replace(/\D/g,''); if(pd.length===11&&pd.charAt(0)==='1')pd=pd.slice(1); if(pd.length!==10){m.textContent='Please enter a 10-digit phone number.';return}
+    // Horry and Georgetown County ZIPs only (rules, section 2). ZIP+4 is fine.
+    var ZIPS='29440 29442 29510 29511 29526 29527 29528 29544 29545 29554 29566 29568 29569 29572 29575 29576 29577 29578 29579 29581 29582 29585 29587 29588 29597 29598'.split(' ');
+    var zp=(v('zip').match(/^(\d{5})(-?\d{4})?$/)||[])[1];
+    if(!zp){m.textContent='Please enter a 5-digit ZIP code.';f.elements.zip.focus();return}
+    if(ZIPS.indexOf(zp)<0){m.textContent='Sorry, this drawing is only for homes in Horry or Georgetown County, SC. Please enter the ZIP code of the home with the porch. Think this is a mistake? Call 843-274-2359.';f.elements.zip.focus();return}
     if(!v('covered')){m.textContent='Please tell us if you have an existing covered porch or patio.';return}
     if(v('covered')!=='Yes'){m.textContent='Sorry, this drawing is only for homes that already have a covered porch or patio. Want a new covered porch built? Call us at 843-274-2359.';return}
     if(!f.elements.owner.checked||!f.elements.rules.checked){m.textContent='Please check the two required boxes.';return}
@@ -189,7 +194,7 @@ footer{padding-block:1.6rem;display:flex;justify-content:space-between;gap:1rem;
     if(sms!=='yes'&&sms!=='no'){m.textContent='Please choose Yes or No for calls and texts. Either answer enters you.';smsq.scrollIntoView({block:'center'});f.elements.sms_ok[0].focus({preventScroll:true});return}
     var note='GIVEAWAY ENTRY 2027 | Covered porch: YES | Call/text OK: '+(sms==='yes'?'YES':'NO - do not call or text');
     var data=new URLSearchParams({src:'se-giveaway-2027',first_name:v('first_name'),last_name:v('last_name'),phone:v('phone'),email:v('email'),street:v('street'),town:v('town'),state:'SC',zip:v('zip'),
-      sms_ok:sms,form_version:'2026-12-26',notes:'',design:note,entered_at:new Date().toISOString()});
+      sms_ok:sms,form_version:'2026-12-27',notes:'',design:note,entered_at:new Date().toISOString()});
     var btn=f.querySelector('button[type="submit"]'); btn.disabled=true; m.textContent='Sending your entry…';
     fetch(HOOK,{method:'POST',mode:'no-cors',body:data}).then(function(){
       // Tell Meta an entry happened (no name, phone, email or address is sent to Meta).
